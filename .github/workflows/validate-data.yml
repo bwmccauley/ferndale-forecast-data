@@ -1,0 +1,15 @@
+name: Check data
+on:
+  push:
+    paths: ['data.json', 'tools/check_data.py']
+  pull_request:
+    paths: ['data.json', 'tools/check_data.py']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check readings and settings
+        run: python3 tools/check_data.py

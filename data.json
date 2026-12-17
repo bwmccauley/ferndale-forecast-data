@@ -1,0 +1,120 @@
+{
+ "cfg": {
+  "name": "Ferndale Forecast",
+  "town": "Ferndale",
+  "zip": "48220",
+  "frost": 36,
+  "wind": 25,
+  "gust": 40,
+  "rain": 1,
+  "lat": 42.46,
+  "lon": -83.13,
+  "equip": "DreamSky wireless weather station with outdoor sensor",
+  "place": "",
+  "calib": "",
+  "elev": 650
+ },
+ "readings": [
+  {
+   "ts": 1797177960000,
+   "t": 45.6,
+   "h": 63,
+   "p": 29.38,
+   "w": 11,
+   "g": 22,
+   "r": 0,
+   "src": "Apple Weather for Ferndale"
+  },
+  {
+   "ts": 1797291360000,
+   "t": 32.1,
+   "h": 91,
+   "p": 28.95,
+   "w": 13,
+   "g": 29,
+   "r": 1.8,
+   "sky": "snow",
+   "src": "Apple Weather for Ferndale"
+  },
+  {
+   "ts": 1797303420000,
+   "t": 31.7,
+   "h": 87,
+   "p": 28.9,
+   "sky": "snow",
+   "w": 11,
+   "g": 28,
+   "src": "Apple Weather for Ferndale"
+  },
+  {
+   "ts": 1797330420000,
+   "t": 28.6,
+   "h": 83,
+   "p": 28.99,
+   "w": 10,
+   "g": 23,
+   "sky": "partly",
+   "src": "Apple Weather for Ferndale"
+  },
+  {
+   "ts": 1797370020000,
+   "t": 33.8,
+   "h": 66,
+   "p": 29.1,
+   "w": 5,
+   "g": 12,
+   "sky": "sunny",
+   "src": "Apple Weather for Ferndale"
+  },
+  {
+   "ts": 1797387240000,
+   "t": 32.0,
+   "h": 73,
+   "p": 29.15,
+   "w": 6,
+   "g": 14,
+   "sky": "sunny",
+   "src": "Apple Weather for Ferndale"
+  },
+  {
+   "ts": 1797416760000,
+   "t": 25.2,
+   "h": 83,
+   "p": 29.25,
+   "w": 6,
+   "g": 11,
+   "sky": "sunny",
+   "src": "Apple Weather for Ferndale"
+  },
+  {
+   "ts": 1797456660000,
+   "t": 33.6,
+   "h": 61,
+   "p": 29.41,
+   "w": 5,
+   "g": 12,
+   "sky": "sunny",
+   "src": "Apple Weather for Ferndale"
+  },
+  {
+   "ts": 1797503400000,
+   "t": 20.3,
+   "h": 74,
+   "p": 29.4,
+   "w": 5,
+   "g": 11,
+   "sky": "cloudy",
+   "src": "Apple Weather for Ferndale"
+  },
+  {
+   "ts": 1797545400000,
+   "t": 35.2,
+   "h": 77,
+   "p": 29.25,
+   "w": 4,
+   "g": 13,
+   "sky": "snow",
+   "src": "Apple Weather for Ferndale"
+  }
+ ]
+}

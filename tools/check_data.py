@@ -6,6 +6,7 @@ import json, sys, time
 
 RANGE = {'t': (-60, 130), 'h': (0, 100), 'p': (25, 32), 'w': (0, 200), 'g': (0, 250), 'r': (0, 30)}
 SKY = {'sunny', 'partly', 'cloudy', 'rain', 'snow'}
+SOURCES_FIELDS = {'t','h','p','w','g','r','sky'}
 CFG_NUM = ['frost', 'wind', 'gust', 'rain', 'lat', 'lon', 'elev']
 problems, warnings = [], []
 
@@ -18,6 +19,7 @@ try:
 except Exception as e:
     print('data.json is not valid JSON:', e); sys.exit(1)
 
+if data.get('schema', 1) not in (1, 2): print('PROBLEM: unknown schema version', data.get('schema')); sys.exit(1)
 cfg, readings = data.get('cfg'), data.get('readings')
 if not isinstance(cfg, dict): bad('"cfg" is missing or not an object')
 else:
@@ -47,10 +49,20 @@ for i, r in enumerate(readings):
             if not num(r[k]): bad('%s: "%s" must be a number' % (tag, k))
             elif not lo <= r[k] <= hi: bad('%s: "%s" = %s is outside %s to %s' % (tag, k, r[k], lo, hi))
     if 'sky' in r and r['sky'] not in SKY: bad('%s: "sky" must be one of %s' % (tag, sorted(SKY)))
-    if 'src' in r and not (isinstance(r['src'], str) and r['src'].strip()): bad(tag + ': "src" must be non-empty text')
+    if 'src' in r:
+        if data.get('schema') == 2: bad(tag + ': "src" is the old format; use "sources" in schema 2')
+        elif not (isinstance(r['src'], str) and r['src'].strip()): bad(tag + ': "src" must be non-empty text')
+    if 'sources' in r:
+        sr = r['sources']
+        if not isinstance(sr, dict) or not sr: bad(tag + ': "sources" must be a non-empty object')
+        else:
+            for k, v in sr.items():
+                if k not in SOURCES_FIELDS: bad('%s: "sources" names unknown field "%s"' % (tag, k))
+                elif k not in r: bad('%s: "sources" lists "%s" but the reading has no such value' % (tag, k))
+                if not (isinstance(v, str) and v.strip()) or v == 'console': bad('%s: source for "%s" must be non-empty text and not "console" (console is the default)' % (tag, k))
     if num(r.get('w')) and num(r.get('g')) and r['g'] < r['w']: warn(tag + ': gust is lower than wind')
     for k in r:
-        if k not in ('ts', 't', 'h', 'p', 'w', 'g', 'r', 'sky', 'src'): warn('%s: unknown field "%s"' % (tag, k))
+        if k not in ('ts', 't', 'h', 'p', 'w', 'g', 'r', 'sky', 'src', 'sources'): warn('%s: unknown field "%s"' % (tag, k))
 ordered = [r['ts'] for r in readings if isinstance(r, dict) and num(r.get('ts'))]
 if ordered != sorted(ordered): warn('readings are not in time order (the site sorts them, but keep the file tidy)')
 

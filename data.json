@@ -1,4 +1,5 @@
 {
+ "schema": 2,
  "cfg": {
   "name": "Ferndale Forecast",
   "town": "Ferndale",
@@ -23,7 +24,11 @@
    "w": 11,
    "g": 22,
    "r": 0,
-   "src": "Apple Weather for Ferndale"
+   "sources": {
+    "w": "apple",
+    "g": "apple",
+    "r": "apple"
+   }
   },
   {
    "ts": 1797291360000,
@@ -34,7 +39,11 @@
    "g": 29,
    "r": 1.8,
    "sky": "snow",
-   "src": "Apple Weather for Ferndale"
+   "sources": {
+    "w": "apple",
+    "g": "apple",
+    "r": "apple"
+   }
   },
   {
    "ts": 1797303420000,
@@ -44,7 +53,10 @@
    "sky": "snow",
    "w": 11,
    "g": 28,
-   "src": "Apple Weather for Ferndale"
+   "sources": {
+    "w": "apple",
+    "g": "apple"
+   }
   },
   {
    "ts": 1797330420000,
@@ -54,7 +66,10 @@
    "w": 10,
    "g": 23,
    "sky": "partly",
-   "src": "Apple Weather for Ferndale"
+   "sources": {
+    "w": "apple",
+    "g": "apple"
+   }
   },
   {
    "ts": 1797370020000,
@@ -64,7 +79,10 @@
    "w": 5,
    "g": 12,
    "sky": "sunny",
-   "src": "Apple Weather for Ferndale"
+   "sources": {
+    "w": "apple",
+    "g": "apple"
+   }
   },
   {
    "ts": 1797387240000,
@@ -74,7 +92,10 @@
    "w": 6,
    "g": 14,
    "sky": "sunny",
-   "src": "Apple Weather for Ferndale"
+   "sources": {
+    "w": "apple",
+    "g": "apple"
+   }
   },
   {
    "ts": 1797416760000,
@@ -84,7 +105,10 @@
    "w": 6,
    "g": 11,
    "sky": "sunny",
-   "src": "Apple Weather for Ferndale"
+   "sources": {
+    "w": "apple",
+    "g": "apple"
+   }
   },
   {
    "ts": 1797456660000,
@@ -94,7 +118,10 @@
    "w": 5,
    "g": 12,
    "sky": "sunny",
-   "src": "Apple Weather for Ferndale"
+   "sources": {
+    "w": "apple",
+    "g": "apple"
+   }
   },
   {
    "ts": 1797503400000,
@@ -104,7 +131,10 @@
    "w": 5,
    "g": 11,
    "sky": "cloudy",
-   "src": "Apple Weather for Ferndale"
+   "sources": {
+    "w": "apple",
+    "g": "apple"
+   }
   },
   {
    "ts": 1797545400000,
@@ -114,7 +144,10 @@
    "w": 4,
    "g": 13,
    "sky": "snow",
-   "src": "Apple Weather for Ferndale"
+   "sources": {
+    "w": "apple",
+    "g": "apple"
+   }
   },
   {
    "ts": 1797558120000,
@@ -124,7 +157,10 @@
    "w": 7,
    "g": 18,
    "sky": "snow",
-   "src": "Apple Weather for Ferndale"
+   "sources": {
+    "w": "apple",
+    "g": "apple"
+   }
   },
   {
    "ts": 1797591540000,
@@ -134,7 +170,10 @@
    "w": 7,
    "g": 16,
    "sky": "snow",
-   "src": "Apple Weather for Ferndale"
+   "sources": {
+    "w": "apple",
+    "g": "apple"
+   }
   },
   {
    "ts": 1797627240000,
@@ -144,7 +183,10 @@
    "w": 8,
    "g": 16,
    "sky": "partly",
-   "src": "Apple Weather for Ferndale"
+   "sources": {
+    "w": "apple",
+    "g": "apple"
+   }
   },
   {
    "ts": 1797693300000,
@@ -154,7 +196,10 @@
    "sky": "sunny",
    "w": 3,
    "g": 7,
-   "src": "Apple Weather for Ferndale"
+   "sources": {
+    "w": "apple",
+    "g": "apple"
+   }
   }
  ]
 }

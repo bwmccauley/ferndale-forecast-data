@@ -4,7 +4,9 @@ The readings and settings behind [Ferndale Forecast](https://bwmccauley.github.i
 
 This repo holds **data only**. It is separate from the site's code on purpose: the access token used to enter readings can change files here but cannot touch the site's code.
 
-- `data.json` settings (`cfg`) and every reading (`readings`). One object per reading. Required: `ts` (milliseconds since 1970) and `t` (temperature, °F). Optional: `h` humidity %, `p` pressure inHg, `w` wind mph, `g` gust mph, `r` rain in, `sky` (`sunny`, `partly`, `cloudy`, `rain`, `snow`), `src` (wind, gust and rain came from another source, not the station).
+- `data.json` settings (`cfg`) and every reading (`readings`). One object per reading. Required: `ts` (milliseconds since 1970) and `t` (temperature, °F). Optional: `h` humidity %, `p` pressure inHg, `w` wind mph, `g` gust mph, `r` rain in, `sky` (`sunny`, `partly`, `cloudy`, `rain`, `snow`: the console's forecast picture), and `sources`.
+- Top of the file: `"schema": 2`. In schema 2 a reading may have `sources`, an object that lists only the values that did **not** come from the console, for example `"sources": {"w": "apple", "g": "apple"}`. No `sources` means every value is from the console. Known names: `apple` (Apple Weather for Ferndale), later `nws:<station>`. The old `src` flag (schema 1) is still read by the site but is not allowed in schema 2.
+- Units are fixed: °F, mph, inHg, inches.
 - `tools/check_data.py` checks `data.json`. It runs on every push (`.github/workflows/validate-data.yml`). Run `python3 tools/check_data.py` before committing by hand.
 
 ## Rules

@@ -49,6 +49,10 @@ for i, r in enumerate(readings):
             if not num(r[k]): bad('%s: "%s" must be a number' % (tag, k))
             elif not lo <= r[k] <= hi: bad('%s: "%s" = %s is outside %s to %s' % (tag, k, r[k], lo, hi))
     if 'sky' in r and r['sky'] not in SKY: bad('%s: "sky" must be one of %s' % (tag, sorted(SKY)))
+    if 'corrected' in r:
+        cv = r['corrected']
+        if not num(cv): bad(tag + ': "corrected" must be a number (milliseconds since 1970)')
+        elif num(ts) and cv < ts: bad(tag + ': "corrected" is earlier than the reading itself')
     if 'src' in r:
         if data.get('schema') == 2: bad(tag + ': "src" is the old format; use "sources" in schema 2')
         elif not (isinstance(r['src'], str) and r['src'].strip()): bad(tag + ': "src" must be non-empty text')
@@ -62,7 +66,7 @@ for i, r in enumerate(readings):
                 if not (isinstance(v, str) and v.strip()) or v == 'console': bad('%s: source for "%s" must be non-empty text and not "console" (console is the default)' % (tag, k))
     if num(r.get('w')) and num(r.get('g')) and r['g'] < r['w']: warn(tag + ': gust is lower than wind')
     for k in r:
-        if k not in ('ts', 't', 'h', 'p', 'w', 'g', 'r', 'sky', 'src', 'sources'): warn('%s: unknown field "%s"' % (tag, k))
+        if k not in ('ts', 't', 'h', 'p', 'w', 'g', 'r', 'sky', 'src', 'sources', 'corrected'): warn('%s: unknown field "%s"' % (tag, k))
 ordered = [r['ts'] for r in readings if isinstance(r, dict) and num(r.get('ts'))]
 if ordered != sorted(ordered): warn('readings are not in time order (the site sorts them, but keep the file tidy)')
 

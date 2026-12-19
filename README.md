@@ -18,3 +18,8 @@ This repo holds **data only**. It is separate from the site's code on purpose: t
 ## Entering readings
 
 Owner only, through the site's **Station owner** box. Use a fine-grained token limited to this repository with **Contents: Read and write** and an expiry date.
+
+## Corrections and deletions
+
+- A reading corrected from the site's Station owner box gets `"corrected": <milliseconds since 1970>` and its new values. The earlier values stay in this repository's Git history. The time of a reading is never edited.
+- A reading is deleted only here in Git, never from the site. Put the reason in the commit message. Old readings are kept by default.

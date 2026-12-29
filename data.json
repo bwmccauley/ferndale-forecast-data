@@ -2,7 +2,7 @@
  "schema": 2,
  "cfg": {
   "name": "Ferndale Forecast",
-  "town": "Ferndale",
+  "town": "Ferndale, Michigan",
   "zip": "48220",
   "frost": 36,
   "wind": 25,
